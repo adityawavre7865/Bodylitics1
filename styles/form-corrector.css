@@ -1,0 +1,327 @@
+/* ============================
+   FORM CORRECTOR PAGE STYLES
+   ============================ */
+
+.form-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* EXERCISE CHIPS */
+.exercise-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.ex-chip {
+  padding: 8px 16px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border2);
+  background: var(--surface2);
+  color: var(--text2);
+  transition: all var(--transition);
+  font-family: 'Space Grotesk', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ex-chip:hover { color: var(--text); border-color: var(--border3); background: var(--surface3); }
+.ex-chip.active {
+  background: var(--accent-soft);
+  border-color: rgba(124,92,252,0.35);
+  color: var(--accent);
+  font-weight: 600;
+}
+.ex-chip-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* CAMERA BOX */
+.cam-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.cam-viewport {
+  position: relative;
+  aspect-ratio: 4/3;
+  background: #040609;
+  overflow: hidden;
+}
+
+#camVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  transform: scaleX(-1); /* mirror */
+}
+
+#poseCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  transform: scaleX(-1);
+}
+
+.cam-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px;
+}
+
+.cam-placeholder-icon {
+  width: 72px; height: 72px;
+  background: var(--surface2);
+  border: 2px solid var(--border2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.cam-placeholder-icon svg { width: 32px; height: 32px; color: var(--text3); }
+
+.cam-placeholder-title { font-size: 16px; font-weight: 600; color: var(--text2); }
+.cam-placeholder-text { font-size: 12px; color: var(--text3); text-align: center; max-width: 300px; line-height: 1.6; }
+
+/* LIVE OVERLAY INDICATORS */
+.cam-live-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(6px);
+  border-radius: 99px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--danger);
+  border: 1px solid rgba(255,85,112,0.25);
+  display: none;
+}
+.cam-live-tag.visible { display: flex; }
+.cam-live-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--danger);
+  animation: pulse 1s infinite;
+}
+
+.cam-fps {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(6px);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 11px;
+  color: var(--text3);
+  font-family: 'JetBrains Mono', monospace;
+  display: none;
+}
+.cam-fps.visible { display: block; }
+
+/* EXERCISE INSTRUCTION OVERLAY */
+.cam-instruction {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 10px;
+  padding: 8px 18px;
+  font-size: 12px;
+  color: #fff;
+  text-align: center;
+  max-width: 80%;
+  display: none;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.cam-instruction.visible { display: block; }
+
+/* CAMERA CONTROLS */
+.cam-controls {
+  padding: 14px 16px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.cam-status-text { font-size: 12px; color: var(--text3); }
+
+/* METRICS PANEL */
+.metrics-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  transition: all var(--transition);
+}
+.metric-card:hover { border-color: var(--border2); }
+
+.metric-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text3);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* REP COUNTER */
+.rep-display {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.rep-count {
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent);
+  transition: all 0.15s;
+}
+.rep-count.bump { transform: scale(1.15); color: var(--success); }
+.rep-stage {
+  font-size: 14px;
+  color: var(--text3);
+  font-weight: 500;
+}
+
+/* FORM SCORE */
+.score-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.score-big {
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1;
+  font-family: 'JetBrains Mono', monospace;
+}
+.score-unit { font-size: 18px; color: var(--text3); font-family: 'Space Grotesk', sans-serif; }
+.score-arc-wrap { position: relative; }
+.score-arc-wrap svg { transform: rotate(-90deg); display: block; }
+
+/* ANGLE DISPLAY */
+.angle-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.angle-row:last-child { margin-bottom: 0; }
+.angle-label { font-size: 12px; color: var(--text3); width: 80px; flex-shrink: 0; }
+.angle-val {
+  font-size: 22px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  min-width: 52px;
+}
+.angle-unit { font-size: 13px; color: var(--text3); }
+.angle-prog-wrap { flex: 1; }
+.angle-target { font-size: 10px; color: var(--text3); text-align: right; margin-top: 4px; }
+
+/* FEEDBACK LIST */
+.feedback-list { display: flex; flex-direction: column; gap: 8px; }
+.feedback-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  border: 1px solid transparent;
+  transition: all var(--transition);
+}
+.feedback-item svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 1px; }
+.feedback-good { background: var(--success-soft); border-color: rgba(0,224,150,0.2); color: var(--success); }
+.feedback-warn { background: var(--warn-soft); border-color: rgba(255,170,0,0.2); color: var(--warn); }
+.feedback-bad  { background: var(--danger-soft); border-color: rgba(255,85,112,0.2); color: var(--danger); }
+
+/* EXERCISE-SPECIFIC INFO */
+.ex-info-card {
+  background: rgba(124,92,252,0.05);
+  border: 1px solid rgba(124,92,252,0.18);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.ex-info-name { font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+.ex-info-desc { font-size: 12px; color: var(--text2); line-height: 1.6; }
+.ex-key-points {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ex-key-point {
+  font-size: 12px;
+  color: var(--text2);
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.ex-key-point::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+
+/* COMPARISON BAR (ideal vs actual) */
+.comparison-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.comp-label { font-size: 11px; color: var(--text3); width: 50px; flex-shrink: 0; }
+.comp-bar-wrap { flex: 1; position: relative; height: 8px; }
+.comp-bar-bg { position: absolute; inset: 0; background: var(--surface2); border-radius: 99px; }
+.comp-bar-ideal {
+  position: absolute;
+  top: 0; bottom: 0;
+  background: rgba(0,224,150,0.25);
+  border-radius: 99px;
+}
+.comp-bar-actual {
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  border-radius: 99px;
+  transition: width 0.3s;
+}
+
+@media (max-width: 1000px) {
+  .form-layout { grid-template-columns: 1fr; }
+}

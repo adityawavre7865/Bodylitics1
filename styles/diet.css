@@ -1,0 +1,182 @@
+/* ============================
+   DIET PAGE STYLES
+   ============================ */
+
+.diet-layout {
+  display: grid;
+  grid-template-columns: 1fr 290px;
+  gap: 20px;
+}
+
+/* MACRO PROGRESS BARS */
+.macro-prog-section { display: flex; flex-direction: column; gap: 14px; }
+.macro-prog-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.macro-prog-name {
+  font-size: 13px;
+  width: 72px;
+  color: var(--text2);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.macro-prog-track {
+  flex: 1;
+  height: 8px;
+  background: var(--surface2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.macro-prog-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.6s cubic-bezier(.4,0,.2,1);
+}
+.macro-prog-val {
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 80px;
+  text-align: right;
+  color: var(--text2);
+  font-family: 'JetBrains Mono', monospace;
+  flex-shrink: 0;
+}
+
+/* CALORIE RING */
+.kcal-ring-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 22px;
+}
+.kcal-ring { position: relative; }
+.kcal-ring svg { transform: rotate(-90deg); display: block; }
+.kcal-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.kcal-ring-val {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+.kcal-ring-unit { font-size: 11px; color: var(--text3); }
+.kcal-ring-goal { font-size: 11px; color: var(--text3); }
+
+/* FOOD LOG */
+.meal-section { margin-bottom: 20px; }
+.meal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.meal-name {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text3);
+}
+.meal-kcal { font-size: 12px; color: var(--text3); }
+
+.food-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 6px;
+  transition: all var(--transition);
+}
+.food-entry:hover { border-color: var(--border2); }
+.food-emoji {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+.food-info { flex: 1; min-width: 0; }
+.food-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.food-macros-mini { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.food-kcal-badge {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+  font-family: 'JetBrains Mono', monospace;
+}
+.food-del-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text3);
+  width: 24px; height: 24px;
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+.food-del-btn:hover { color: var(--danger); background: var(--danger-soft); }
+.food-del-btn svg { width: 12px; height: 12px; }
+
+/* QUICK ADD */
+.quick-food-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.quick-food-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition);
+  font-size: 12px;
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--text);
+  text-align: left;
+  width: 100%;
+}
+.quick-food-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+.qf-emoji { font-size: 16px; flex-shrink: 0; }
+.qf-name { flex: 1; font-weight: 500; }
+.qf-kcal { font-size: 11px; color: var(--accent); font-weight: 600; }
+
+/* NUTRITION STATS MINI */
+.nutrition-mini-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+.nutr-mini {
+  background: var(--surface2);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 10px;
+  text-align: center;
+}
+.nutr-mini-val { font-size: 18px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.nutr-mini-label { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+@media (max-width: 900px) {
+  .diet-layout { grid-template-columns: 1fr; }
+}
